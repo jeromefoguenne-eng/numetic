@@ -739,6 +739,27 @@ img {
     transform: translateY(0) scale(1);
 }
 
+.mk-finale-logo {
+    position: absolute;
+    top: 58%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.92);
+    height: clamp(92px, 14vw, 156px);
+    width: auto;
+    object-fit: contain;
+    filter:
+        drop-shadow(0 6px 24px rgba(10, 35, 78, 0.85))
+        drop-shadow(0 2px 6px rgba(10, 35, 78, 0.9));
+    opacity: 0;
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.mk-finale-logo.is-visible {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
 .mk-center-heading {
     font-family: 'Playwrite BE WAL', 'Dancing Script', cursive;
     font-size: clamp(1.65rem, 3vw, 2.35rem);
