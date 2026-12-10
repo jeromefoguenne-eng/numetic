@@ -254,7 +254,7 @@ if (cinemaStage && magritteCanvas) {
         { key: 'env7', bx: 486, by: 396, ax: 16, ay: 9,  sp: 1.10, rot: 0.17,  ph: 5.8 }
     ];
 
-    const TOTAL_MS = 63000;
+    const TOTAL_MS = 62000;
     const HALF_MS = 26000;
     const startTime = performance.now();
     const STAGES = [
@@ -912,11 +912,11 @@ if (cinemaStage && magritteCanvas) {
         setWordVisible('mk-j2-opti', isPhase2 && localSec >= 11.1 && localSec < 14.2);
         setWordVisible('mk-j2-detente', isPhase2 && localSec >= 19.5 && localSec < 24.6);
 
-        // Finale : écran tout bleu avec soleil, "Plus besoin de programmer" / "Tout est automatisé", puis logo NUMETIC en grand
-        setWordVisible('mk-finale-sun', isPhase2 && localSec >= 25.0 && localSec < 36.2);
-        setWordVisible('mk-finale-1', isPhase2 && localSec >= 25.6 && localSec < 30.6);
-        setWordVisible('mk-finale-2', isPhase2 && localSec >= 26.8 && localSec < 30.6);
-        setWordVisible('mk-finale-logo', isPhase2 && localSec >= 31.2 && localSec < 36.2);
+        // Finale : écran tout bleu avec soleil, "Plus besoin de programmer" / "Tout est automatisé", puis logo NUMETIC en grand (3-4s)
+        setWordVisible('mk-finale-sun', isPhase2 && localSec >= 25.0 && localSec < 35.1);
+        setWordVisible('mk-finale-1', isPhase2 && localSec >= 25.6 && localSec < 30.0);
+        setWordVisible('mk-finale-2', isPhase2 && localSec >= 26.8 && localSec < 30.0);
+        setWordVisible('mk-finale-logo', isPhase2 && localSec >= 30.6 && localSec < 35.1);
 
         const sky = computeSkyState(localSec, isPhase2);
         renderHeroSkyBackground(nowSec, sky);
