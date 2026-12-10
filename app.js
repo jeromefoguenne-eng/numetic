@@ -254,7 +254,7 @@ if (cinemaStage && magritteCanvas) {
         { key: 'env7', bx: 486, by: 396, ax: 16, ay: 9,  sp: 1.10, rot: 0.17,  ph: 5.8 }
     ];
 
-    const TOTAL_MS = 52000;
+    const TOTAL_MS = 59000;
     const HALF_MS = 26000;
     const startTime = performance.now();
     const STAGES = [
@@ -283,10 +283,20 @@ if (cinemaStage && magritteCanvas) {
         } else {
             dawn = tri(localSec, 0, 1.4, 3.2, 6.4);
             day = tri(localSec, 1.0, 3.4, 17.8, 22.6);
-            dusk = tri(localSec, 16.4, 19.6, 22.0, 25.2);
+            dusk = tri(localSec, 16.4, 19.6, 22.0, 25.0);
             night = clamp01((localSec - 19.8) / 4.8);
             if (localSec < 20.8) sunProg = localSec / 20.8;
-            if (localSec >= 19.4) moonProg = (localSec - 19.4) / 6.6;
+            if (localSec >= 19.4 && localSec < 25.2) moonProg = (localSec - 19.4) / 5.8;
+
+            // Finale Ciel Bleu & Soleil radieux avant le redémarrage (24.5s -> 33.0s)
+            if (localSec >= 24.5) {
+                const fin = clamp01((localSec - 24.5) / 1.4);
+                day = Math.max(day, fin);
+                night = night * (1 - fin);
+                dusk = dusk * (1 - fin);
+                moonProg = -1;
+                sunProg = 0.5;
+            }
         }
 
         const rootStyle = document.documentElement.style;
@@ -809,7 +819,7 @@ if (cinemaStage && magritteCanvas) {
             : (((now - startTime) * SPEED_MULT) % TOTAL_MS);
         const pct = (elapsed / TOTAL_MS) * 100;
         const isPhase2 = elapsed >= HALF_MS;
-        const localSec = (elapsed % HALF_MS) / 1000;
+        const localSec = isPhase2 ? ((elapsed - HALF_MS) / 1000) : (elapsed / 1000);
         const nowSec = (typeof window.__forcedTimeSec === 'number') ? window.__forcedTimeSec : ((now / 1000) * SPEED_MULT);
 
         cinemaStage.classList.toggle('phase-1', !isPhase2);
@@ -885,6 +895,7 @@ if (cinemaStage && magritteCanvas) {
 
         STAGES.forEach((cls) => cinemaStage.classList.toggle(cls, cls === activeStage));
         cinemaStage.classList.toggle('stage-t2-evening', showT2Evening);
+        cinemaStage.classList.toggle('is-finale', isPhase2 && localSec >= 25.0);
 
         // Apparition puis disparition séquentielle des mots-clés en blanc pur (#FFFFFF)
         const setWordVisible = (id, show) => {
@@ -899,7 +910,12 @@ if (cinemaStage && magritteCanvas) {
         setWordVisible('mk-j2-auto', isPhase2 && localSec >= 4.5 && localSec < 7.5);
         setWordVisible('mk-j2-collab', isPhase2 && localSec >= 7.8 && localSec < 10.8);
         setWordVisible('mk-j2-opti', isPhase2 && localSec >= 11.1 && localSec < 14.2);
-        setWordVisible('mk-j2-detente', isPhase2 && localSec >= 19.5 && localSec < 25.0);
+        setWordVisible('mk-j2-detente', isPhase2 && localSec >= 19.5 && localSec < 24.6);
+
+        // Finale : écran tout bleu avec soleil, "Plus besoin de programmer" / "Tout est automatisé"
+        setWordVisible('mk-finale-sun', isPhase2 && localSec >= 25.0 && localSec < 32.3);
+        setWordVisible('mk-finale-1', isPhase2 && localSec >= 25.6 && localSec < 32.3);
+        setWordVisible('mk-finale-2', isPhase2 && localSec >= 26.8 && localSec < 32.3);
 
         const sky = computeSkyState(localSec, isPhase2);
         renderHeroSkyBackground(nowSec, sky);
